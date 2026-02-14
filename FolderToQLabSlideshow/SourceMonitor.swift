@@ -10,6 +10,32 @@ import CoreImage
 import Cocoa
 import CryptoKit
 
+enum SortOrder: Int, CaseIterable {
+    case creationDateOldestFirst = 0
+    case creationDateNewestFirst = 1
+    case modificationDateOldestFirst = 2
+    case modificationDateNewestFirst = 3
+    case alphabeticalAZ = 4
+    case alphabeticalZA = 5
+
+    var displayName: String {
+        switch self {
+        case .creationDateOldestFirst:     return "Creation Date (Oldest First)"
+        case .creationDateNewestFirst:     return "Creation Date (Newest First)"
+        case .modificationDateOldestFirst: return "Modification Date (Oldest First)"
+        case .modificationDateNewestFirst: return "Modification Date (Newest First)"
+        case .alphabeticalAZ:              return "Alphabetical (A-Z)"
+        case .alphabeticalZA:              return "Alphabetical (Z-A)"
+        }
+    }
+}
+
+struct FileEntry {
+    let path: String
+    let creationDate: Date
+    let modificationDate: Date
+}
+
 class SourceMonitor
 {
     var sourceFolder = ""
@@ -63,7 +89,7 @@ class SourceMonitor
         let fm = FileManager.default
         if let files = try? fm.contentsOfDirectory(atPath: sourceFolder)
         {
-            var currentFiles: Array<String> = []
+            var currentEntries: Array<FileEntry> = []
             var currentHashes: Dictionary<String, SHA256.Digest> = [:]
             for file in files
             {
@@ -71,11 +97,13 @@ class SourceMonitor
                 path.append(file)
                 if (isImage(path))
                 {
-                    currentFiles.append(path.string)
-                    if let fileAttrs = try? fm.attributesOfItem(atPath: path.string)/* as NSDictionary*/
+                    var creationDate = Date(timeIntervalSince1970: 0)
+                    var modificationDate = Date(timeIntervalSince1970: 0)
+                    if let fileAttrs = try? fm.attributesOfItem(atPath: path.string)
                     {
                         if let thisDate = fileAttrs[.modificationDate] as? Date
                         {
+                            modificationDate = thisDate
                             if thisDate > lastChange
                             {
                                 changesPresent = true
@@ -84,6 +112,7 @@ class SourceMonitor
                         }
                         if let thisDate = fileAttrs[.creationDate] as? Date
                         {
+                            creationDate = thisDate
                             if thisDate > lastChange
                             {
                                 changesPresent = true
@@ -91,6 +120,7 @@ class SourceMonitor
                             }
                         }
                     }
+                    currentEntries.append(FileEntry(path: path.string, creationDate: creationDate, modificationDate: modificationDate))
                     if let url = URL(filePath: path)
                     {
                         if let fileData = try? Data(contentsOf: url)
@@ -112,6 +142,22 @@ class SourceMonitor
                     }
                 }
             }
+            let sortOrder = SortOrder(rawValue: UserDefaults.standard.integer(forKey: "sortOrder")) ?? .creationDateOldestFirst
+            switch sortOrder {
+            case .creationDateOldestFirst:
+                currentEntries.sort { $0.creationDate == $1.creationDate ? $0.path.localizedStandardCompare($1.path) == .orderedAscending : $0.creationDate < $1.creationDate }
+            case .creationDateNewestFirst:
+                currentEntries.sort { $0.creationDate == $1.creationDate ? $0.path.localizedStandardCompare($1.path) == .orderedAscending : $0.creationDate > $1.creationDate }
+            case .modificationDateOldestFirst:
+                currentEntries.sort { $0.modificationDate == $1.modificationDate ? $0.path.localizedStandardCompare($1.path) == .orderedAscending : $0.modificationDate < $1.modificationDate }
+            case .modificationDateNewestFirst:
+                currentEntries.sort { $0.modificationDate == $1.modificationDate ? $0.path.localizedStandardCompare($1.path) == .orderedAscending : $0.modificationDate > $1.modificationDate }
+            case .alphabeticalAZ:
+                currentEntries.sort { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
+            case .alphabeticalZA:
+                currentEntries.sort { $0.path.localizedStandardCompare($1.path) == .orderedDescending }
+            }
+            let currentFiles = currentEntries.map { $0.path }
             if currentFiles != lastFiles
             {
                 changesPresent = true

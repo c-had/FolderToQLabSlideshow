@@ -18,6 +18,7 @@
                 <outlet property="OSCPINLabel" destination="TzU-ee-2Y6" id="2B7-Qf-GBm"/>
                 <outlet property="prefsWindow" destination="sf1-rm-v7C" id="Aur-or-bWl"/>
                 <outlet property="slideDurationPath" destination="Erj-EO-bVo" id="Lqb-DT-0tP"/>
+                <outlet property="sortOrderPopup" destination="srt-PB-q3w" id="srt-OL-c7n"/>
                 <outlet property="watchPathLabel" destination="3Ot-T3-aYn" id="dQ8-4O-xyt"/>
                 <outlet property="window" destination="QvC-M9-y7g" id="gIp-Ho-8D9"/>
             </connections>
@@ -706,14 +707,14 @@
         <window title="Preferences" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="" animationBehavior="default" id="sf1-rm-v7C">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
-            <rect key="contentRect" x="1924" y="243" width="480" height="270"/>
+            <rect key="contentRect" x="1924" y="193" width="480" height="320"/>
             <rect key="screenRect" x="0.0" y="0.0" width="1728" height="1079"/>
             <view key="contentView" id="vKp-Ug-fzc">
-                <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
+                <rect key="frame" x="0.0" y="0.0" width="480" height="320"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <textField focusRingType="none" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="TzU-ee-2Y6">
-                        <rect key="frame" x="160" y="229" width="96" height="21"/>
+                        <rect key="frame" x="160" y="279" width="96" height="21"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="96" id="t04-vF-b2S"/>
                         </constraints>
@@ -727,7 +728,7 @@
                         </connections>
                     </textField>
                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="J0K-s7-IWr">
-                        <rect key="frame" x="94" y="232" width="60" height="16"/>
+                        <rect key="frame" x="94" y="282" width="60" height="16"/>
                         <textFieldCell key="cell" lineBreakMode="clipping" title="OSC PIN:" id="hii-CL-58k">
                             <font key="font" metaFont="system"/>
                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -735,7 +736,7 @@
                         </textFieldCell>
                     </textField>
                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="3Ot-T3-aYn">
-                        <rect key="frame" x="160" y="195" width="322" height="16"/>
+                        <rect key="frame" x="160" y="245" width="322" height="16"/>
                         <textFieldCell key="cell" lineBreakMode="clipping" title="Unset" id="Fe3-cf-23q">
                             <font key="font" metaFont="system"/>
                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -743,7 +744,7 @@
                         </textFieldCell>
                     </textField>
                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="vrF-zv-hOs">
-                        <rect key="frame" x="155" y="160" width="81" height="32"/>
+                        <rect key="frame" x="155" y="210" width="81" height="32"/>
                         <buttonCell key="cell" type="push" title="Change" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="mUT-YH-Gpl">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
@@ -756,7 +757,7 @@
                         </connections>
                     </button>
                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="iWf-9r-oCW">
-                        <rect key="frame" x="63" y="195" width="91" height="16"/>
+                        <rect key="frame" x="63" y="245" width="91" height="16"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="87" id="UZc-lt-vYQ"/>
                         </constraints>
@@ -767,7 +768,7 @@
                         </textFieldCell>
                     </textField>
                     <textField focusRingType="none" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Erj-EO-bVo">
-                        <rect key="frame" x="160" y="124" width="96" height="21"/>
+                        <rect key="frame" x="160" y="174" width="96" height="21"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="21" id="heT-ax-mfg"/>
                             <constraint firstAttribute="width" constant="96" id="xt6-DR-pqV"/>
@@ -782,13 +783,41 @@
                         </connections>
                     </textField>
                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="9FR-35-gHr">
-                        <rect key="frame" x="40" y="129" width="112" height="16"/>
+                        <rect key="frame" x="40" y="179" width="112" height="16"/>
                         <textFieldCell key="cell" lineBreakMode="clipping" title="Slide duration (s):" id="Srm-D4-Pn4">
                             <font key="font" metaFont="system"/>
                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
+                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="srt-LB-o1r">
+                        <rect key="frame" x="82" y="138" width="70" height="16"/>
+                        <textFieldCell key="cell" lineBreakMode="clipping" title="Sort order:" id="srt-CL-t2k">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <popUpButton verticalHuggingPriority="750" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="srt-PB-q3w">
+                        <rect key="frame" x="159" y="131" width="235" height="25"/>
+                        <popUpButtonCell key="cell" type="push" title="Creation Date (Oldest First)" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="srt-MI-cf0" id="srt-BC-r4p">
+                            <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="menu"/>
+                            <menu key="menu" id="srt-MN-u8v">
+                                <items>
+                                    <menuItem title="Creation Date (Oldest First)" state="on" id="srt-MI-cf0"/>
+                                    <menuItem title="Creation Date (Newest First)" tag="1" id="srt-MI-cf1"/>
+                                    <menuItem title="Modification Date (Oldest First)" tag="2" id="srt-MI-cf2"/>
+                                    <menuItem title="Modification Date (Newest First)" tag="3" id="srt-MI-cf3"/>
+                                    <menuItem title="Alphabetical (A-Z)" tag="4" id="srt-MI-cf4"/>
+                                    <menuItem title="Alphabetical (Z-A)" tag="5" id="srt-MI-cf5"/>
+                                </items>
+                            </menu>
+                        </popUpButtonCell>
+                        <connections>
+                            <action selector="sortOrderChangedWithSender:" target="Voe-Tx-rLC" id="srt-AC-w9x"/>
+                        </connections>
+                    </popUpButton>
                 </subviews>
                 <constraints>
                     <constraint firstItem="3Ot-T3-aYn" firstAttribute="leading" secondItem="iWf-9r-oCW" secondAttribute="trailing" constant="10" id="0w4-Sc-f1Q"/>
@@ -810,6 +839,10 @@
                     <constraint firstItem="TzU-ee-2Y6" firstAttribute="leading" secondItem="J0K-s7-IWr" secondAttribute="trailing" constant="8" symbolic="YES" id="luA-z8-cHJ"/>
                     <constraint firstItem="J0K-s7-IWr" firstAttribute="top" secondItem="vKp-Ug-fzc" secondAttribute="top" constant="22" id="nux-t3-WlR"/>
                     <constraint firstAttribute="trailing" secondItem="3Ot-T3-aYn" secondAttribute="trailing" id="qgj-YC-hdG"/>
+                    <constraint firstItem="srt-LB-o1r" firstAttribute="top" secondItem="Erj-EO-bVo" secondAttribute="bottom" constant="22" id="srt-C1-top"/>
+                    <constraint firstItem="srt-PB-q3w" firstAttribute="top" secondItem="srt-LB-o1r" secondAttribute="top" constant="-4" id="srt-C2-ptop"/>
+                    <constraint firstItem="srt-PB-q3w" firstAttribute="leading" secondItem="srt-LB-o1r" secondAttribute="trailing" constant="8" symbolic="YES" id="srt-C3-lead"/>
+                    <constraint firstItem="srt-LB-o1r" firstAttribute="leading" secondItem="vKp-Ug-fzc" secondAttribute="leading" constant="75" id="srt-C4-llead"/>
                     <constraint firstItem="TzU-ee-2Y6" firstAttribute="top" secondItem="vKp-Ug-fzc" secondAttribute="top" constant="20" symbolic="YES" id="t0O-zA-HDg"/>
                     <constraint firstAttribute="trailing" secondItem="3Ot-T3-aYn" secondAttribute="trailing" id="vMj-3j-f8d"/>
                     <constraint firstItem="Erj-EO-bVo" firstAttribute="leading" secondItem="9FR-35-gHr" secondAttribute="trailing" constant="10" id="yJE-e2-wAk"/>

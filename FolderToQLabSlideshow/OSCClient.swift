@@ -128,14 +128,14 @@ class OSCClient: NSObject, F53OSCClientDelegate
 
     func cueMoved()
     {
-        let message = F53OSCMessage(addressPattern: "/cue_id/" + currentCueID! + "/fileTarget", arguments: [filesToProcess[0]])
+        let message = F53OSCMessage(addressPattern: "/cue_id/" + currentCueID! + "/fileTarget", arguments: [filesToProcess.last!])
         state = .settingFileTarget
         client?.send(message)
     }
 
     func cueTargeted()
     {
-        filesToProcess.remove(at: 0)
+        filesToProcess.removeLast()
         var slideDuration = UserDefaults.standard.float(forKey: "slideDuration")
         if slideDuration < 0.1
         {

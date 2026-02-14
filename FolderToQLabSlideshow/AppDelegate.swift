@@ -17,6 +17,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @IBOutlet var OSCPINLabel: NSTextField!
     @IBOutlet var watchPathLabel: NSTextField!
     @IBOutlet var slideDurationPath: NSTextField!
+    @IBOutlet var sortOrderPopup: NSPopUpButton!
 
 
     func applicationDidFinishLaunching(_ aNotification: Notification)
@@ -72,6 +73,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         {
             slideDurationPath.stringValue = ""
         }
+        let sortOrder = UserDefaults.standard.integer(forKey: "sortOrder")
+        sortOrderPopup.selectItem(withTag: sortOrder)
         prefsWindow.makeKeyAndOrderFront(self)
     }
 
@@ -101,6 +104,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
         }
+    }
+
+    @IBAction func sortOrderChanged(sender: AnyObject)
+    {
+        let tag = sortOrderPopup.selectedTag()
+        UserDefaults.standard.set(tag, forKey: "sortOrder")
+        stop()
+        start()
     }
 
     @IBAction func slideDurationChanged(sender: AnyObject)
